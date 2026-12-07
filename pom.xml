@@ -87,6 +87,12 @@
           </testResource>
           <testResource>
             <directory>${project.basedir}/src/test/resources</directory>
+            <!-- java11-resources と同じ名前のファイルは読まない。どちらが残るかが maven-resources-plugin の版によって変わるため -->
+            <excludes>
+              <exclude>unit-test.xml</exclude>
+              <exclude>nablarch/test/core/http/no-default-processor.xml</exclude>
+              <exclude>nablarch/test/core/http/no-resource-root.xml</exclude>
+            </excludes>
           </testResource>
         </testResources>
       </build>
